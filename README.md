@@ -33,14 +33,14 @@ Add shortcuts in `~/.config/yazi/keymap.toml`:
 ```toml
 # Copy yanked files to the system clipboard
 [[mgr.prepend_keymap]]
-on  = "y"
-run = [ "yank", 'plugin clipboard -- --action=copy' ]
+on  = "<C-y>"
+run = 'plugin clipboard -- --action=copy'
 desc = "Yank selected files (copy)"
 
 # Keep behaviour consistent with cut
 [[mgr.prepend_keymap]]
-on  = "x"
-run = [ "yank --cut", 'plugin clipboard -- --action=copy' ]
+on  = "<C-x>"
+run = [ "remove", 'plugin clipboard -- --action=copy' ]
 desc = "Yank selected files (cut)"
 
 # Paste files from the system clipboard into the current directory
